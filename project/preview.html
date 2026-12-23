@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN">
+<!-- 四小只 · 个人非商业使用。鲸鱼娘原型为上善无形的溟月，DeepSeek 二次设计和其他角色形象出自 ZipZipPipe。Q 版三视图由 SelinLee 制作，https://selinlee.github.io/ai-moe-atlas/zh/chibi/ 。本作使用四张三视图分层，补绘了动作及道具。大肥鱼衍生形象沿用 CC BY-NC-SA 4.0，https://creativecommons.org/licenses/by-nc-sa/4.0/ 。其余角色保留原作者署名和非商业分享条件。 --><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>四小只 2.2 · 水岸舞会</title>
+<style>
+*{box-sizing:border-box}html,body{padding:0;margin:0;overflow:hidden;background:#27376b;color:white;font-family:"Microsoft Yahei","Noto Sans CJK SC",system-ui,sans-serif}body{height:100dvh;user-select:none;-webkit-user-select:none}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}button{color:inherit;cursor:pointer;border:0;background:none;font:inherit;display:flex;justify-content:center;align-items:center;transition:background .2s, transform .2s,padding .2s;white-space:nowrap;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #f9c677;outline-offset:3px}button:hover{background:#ffffff22}button:active{transform:translateY(2px)}header{position:absolute;top:max(22px,env(safe-area-inset-top));left:3.5%;right:3.5%;display:flex;align-items:center;gap:11px;pointer-events:none;text-shadow:0 2px 9px #17234866}header button{pointer-events:all}header b{font-weight:850;font-size:clamp(21px,2.25vw,34px);letter-spacing:.06em}.mark{width:42px;height:42px;filter:drop-shadow(0 3px 4px #16205155);transform:rotate(-13deg)}#activity{font-size:14px;border-left:1px solid #ffffff73;padding-left:17px;margin-left:7px;color:#edf5ff;letter-spacing:.08em;font-weight:500}
+.hbtn{background:#1d265594;border:1px solid #f2f5ff40;backdrop-filter:blur(10px);border-radius:30px;height:42px;width:42px;padding:0}.hbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#auto{margin-left:auto;width:auto;font-size:14px;font-weight:550;gap:9px;padding:0 15px}#auto i{position:relative;background:#8e97ad;width:29px;height:17px;border-radius:12px}#auto i:before{content:'';position:absolute;top:3px;left:3px;background:white;width:11px;height:11px;border-radius:50%;transition:transform .18s}#auto[aria-pressed=true] i{background:#40bfac}#auto[aria-pressed=true] i:before{transform:translateX(12px)}
+footer{position:absolute;left:50%;bottom:max(2.6vh,env(safe-area-inset-bottom));transform:translateX(-50%);text-align:center;max-width:98%;display:grid;justify-items:center;gap:clamp(6px,1.35vh,16px)}
+nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(810px,95vw);gap:3px;border:1px solid #ffffff68;border-radius:26px;padding:7px 7px;background:linear-gradient(#2c3965ec,#222f55f5);box-shadow:0 10px 25px #1e2d6536,inset 0 1px #ffffff15;backdrop-filter:blur(12px)}
+nav button{font-size:clamp(12px,1.1vw,16px);font-weight:650;letter-spacing:.025em;gap:5px;padding:9px 3px;border-radius:19px;flex-direction:column;color:#f8f9ff}nav svg{width:33px;height:33px;filter:drop-shadow(0 2px 1px #070e2533);overflow:visible}nav button[aria-pressed=true]{background:#fff4d7;color:#562e34;box-shadow:inset 0 -3px #eac391}
+#hint{font-size:13px;color:#233464;letter-spacing:.045em;font-weight:550;white-space:nowrap;text-shadow:0 0 7px #ffffffaa}
+#panel{position:absolute;z-index:5;display:none;padding:6px;background:#fffef8;color:#343455;border-radius:16px;box-shadow:0 8px 26px #1f1b4b47;min-width:157px}#panel button{justify-content:flex-start;border-radius:10px;padding:8px 14px;font-size:14px;width:100%}#panel button:hover{background:#f1eafa}#who{font-weight:740;display:block;padding:7px 14px;border-bottom:1px solid #dedbea}
+#loading{position:fixed;inset:0;background:#27376b;display:grid;place-items:center;z-index:10}svg{flex-shrink:0}
+@media(max-width:720px){nav{grid-template-columns:repeat(4,1fr);max-width:460px;border-radius:22px}nav button{font-size:13px;gap:2px;padding:7px}nav svg{height:27px;width:27px}#activity{display:none}header{gap:6px}.mark{width:32px;height:32px}.hbtn{height:37px;width:37px}#auto{font-size:13px;padding:0 12px}#hint{font-size:11px}}
+@media(max-height:530px){header{top:10px}header b{font-size:18px}header .mark,.hbtn{height:32px;width:32px}nav{grid-template-columns:repeat(8,1fr);max-width:96vw;padding:4px;gap:1px;border-radius:16px}nav button{font-size:11px;letter-spacing:0;gap:1px;padding:4px 0;border-radius:12px}nav button svg{width:23px;height:23px}#hint{display:none}footer{bottom:8px}}
+
+#sets{display:flex;align-items:center;padding:4px;background:#28325ce6;border-radius:24px;border:1px solid #ffffff70;box-shadow:0 5px 15px #2632642b;gap:2px}
+#sets button{border-radius:22px;font-size:14px;line-height:22px;font-weight:650;padding:4px 18px;color:#f1f4ff;gap:6px}
+#sets button[aria-pressed=true]{background:#fff4d7;color:#522f42}
+#sets svg{width:18px;height:18px}
+#hint{background:#f6f6ffb3;padding:4px 12px;border-radius:18px}
+@media(max-width:720px){#sets button{font-size:12px;padding:3px 13px}footer{gap:6px}#hint{letter-spacing:0}}
+@media(max-height:570px){footer{gap:4px}#sets button{font-size:12px;padding:1px 14px}#hint{display:none}}
+@media(max-height:410px){#sets{position:absolute;right:0;bottom:calc(100% + 8px)}#sets button{font-size:11px;padding:1px 8px}#sets svg{display:none}nav button{font-size:10px}}
+#music{width:auto;padding:0 14px;gap:7px;font-size:14px;font-weight:650}
+#music[aria-pressed=true]{background:#fff0bc;color:#35305b}
+nav.dances{grid-template-columns:repeat(4,1fr);width:min(586px,94vw)}
+nav.dances button{padding:9px 4px}
+@media(max-width:720px){#music{font-size:12px;padding:0 9px}#auto{padding:0 8px;font-size:12px}header b{font-size:18px}header .mark{display:none}#sets button{padding:3px 11px}nav.dances button{font-size:clamp(10px,3.1vw,13px)}}
+@media(max-width:365px){#auto i{display:none}#auto[aria-pressed=true]{color:#ffdfa8}#sets button{padding:4px 7px}#hint{font-size:10px}}
+@media(max-height:530px){nav.dances button{padding:4px}}
+</style></head>
+<body>
+<canvas id="stage" aria-label="四位桌宠，可以点按或拖动"></canvas>
+<header><svg class="mark" viewBox="0 0 44 44"><g fill="#ffeaa5"><ellipse cx="8" cy="17" rx="4.7" ry="6.1" transform="rotate(-25 8 17)"/><ellipse cx="17" cy="10" rx="4.7" ry="6.1"/><ellipse cx="28" cy="10" rx="4.7" ry="6.1"/><ellipse cx="37" cy="17" rx="4.7" ry="6.1" transform="rotate(25 37 17)"/><path d="M6 32Q7 25 17 20Q23 16 29 21Q41 29 37 36Q35 41 27 38Q22 36 17 38Q6 42 6 32"/></g><path fill="#ef9473" d="M22 34 Q9 23 22 26 Q35 23 22 34"/></svg><b>四小只</b><span id="activity" aria-live="polite">自在散步</span>
+<button id="auto" class="hbtn" aria-pressed="true"><i></i>自动玩耍</button>
+<button id="music" class="hbtn" aria-pressed="false" title="只在跳舞时播放原声">原声关</button>
+<button id="pause" class="hbtn" title="空格暂停，右方向键前进一帧" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" style="stroke-width:4px"/></svg></button>
+<button id="full" class="hbtn" aria-label="切换全屏" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+</header>
+<footer><div id="sets" role="group" aria-label="节目单"><button id="dances" aria-pressed="true">三支舞</button><button id="newset" aria-pressed="false"><svg viewBox="0 0 20 20"><path fill="#ed8c44" d="M9 1Q10 9 18 10Q10 11 9 19Q8 11 1 10Q8 9 9 1Z"/><path fill="#fad26d" d="M16 0L17 3L20 4L17 5L16 8L15 5L12 4L15 3Z"/></svg>趣味节目</button><button id="oldset" aria-pressed="false">经典互动</button></div><nav id="games" aria-label="选择互动"></nav><div id="hint">拖近击掌　·　甩出弹跳　·　拖名牌移动全员</div></footer>
+<div id="panel"><span id="who"></span><button data-cmd="1">发起枕头大战</button><button data-cmd="2">带头追逐</button><button data-cmd="3">先传彩球</button><button data-cmd="9">显示或隐藏名字</button><button data-cmd="10">显示或隐藏对白</button><button data-cmd="12">显示或隐藏舞蹈特效</button><button data-cmd="13">站姿对照</button><button data-cmd="11">回到中间</button></div>
+<div id="loading">小伙伴们正在集合…</div>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), cvs=$('stage'),ctx=cvs.getContext('2d'), sine=Math.sin;
+const palette=['#91cdfb','#ffe3b6','#f7ad72','#ffd165','#ff99ac','#f7c973','#9587d2','#ff6559'];
+const icons=[
+'<path fill="#fff3d6" d="M6 8Q16 12 30 6Q27 19 31 29Q17 26 6 30Q9 18 6 8Z"/><path fill="#ffc46b" d="M18 11L20 16L25 18L20 20L18 25L16 20L11 18L16 16Z"/>',
+'<path d="M3 13h8M0 19h7M4 25h6" stroke="#fff3c2"/><g fill="#ffc785"><path d="M11 26Q13 17 21 17Q27 17 32 26Q32 32 23 30Q19 29 17 30Q10 33 11 26Z"/><ellipse cx="12" cy="15" rx="2.8" ry="3.5"/><ellipse cx="19" cy="10" rx="2.8" ry="4"/><ellipse cx="26" cy="10" rx="2.8" ry="4"/><ellipse cx="32" cy="16" rx="2.8" ry="3.6"/></g>',
+'<circle cx="18" cy="18" r="15" fill="#fff4cf"/><path fill="#ff837a" d="M18 2Q29 2 33 17Q26 9 16 13Q21 6 18 2"/><path fill="#6cd5da" d="M33 19Q30 31 18 33Q25 23 16 13Q28 20 33 19"/><path fill="#fbbf56" d="M17 33Q4 33 3 19Q14 22 16 13Q11 24 17 33"/><circle cx="16" cy="13" r="3" fill="#82b8ee"/>',
+'<path fill="#ffabbe" d="M18 31Q-2 18 5 9Q11 2 18 11Q25 2 31 9Q39 18 18 31Z"/><path d="M10 12l-1 2M2 3l3 2M34 3l-3 2" stroke="#fff" stroke-width="2.5"/>',
+'<path d="M23 14L29 1M27 14L34 2" stroke="#ffc073" stroke-width="3"/><path d="M4 19Q3 11 9 12Q12 5 19 9Q24 5 27 12Q33 10 33 19Z" fill="#fff"/><path fill="#85d3e4" d="M2 17H34Q31 30 23 30V33H13V30Q4 28 2 17"/><path d="M5 21H31" stroke="white"/>',
+'<path fill="#ffdf84" d="M23 4Q5 6 6 19Q8 35 23 31Q30 29 32 23Q12 27 23 4Z"/><path d="M28 5V15M23 10H33" stroke="#fff7dc" stroke-width="2.8"/>',
+'<circle fill="#fff" cx="18" cy="24" r="10"/><circle fill="#fff" cx="18" cy="12" r="8"/><path stroke="#ee6551" stroke-width="4" d="M10 18H26L29 26"/><path fill="#6d7bdf" d="M9 9Q17 -6 26 9Z"/><path d="M15 12v.5M21 12v.5" stroke-width="2.8"/><path fill="#ffad4d" d="M17 14H24L17 16Z"/>',
+'<path fill="#f7c74f" d="M13 3H23V32H13Z"/><rect x="5" y="6" width="26" height="22" rx="10" fill="#ff6256"/><path stroke="#ffd779" d="M18 7Q5 18 18 27Q31 18 18 7ZM18 28V35M15 32V35M21 32V35"/><circle cx="18" cy="17" r="4" fill="#ffe7a3"/>'
+];
+icons.push(
+ '<path fill="#ff91af" d="M12 5L31 1V26Q28 35 20 30Q15 22 27 21V9L16 12V29Q12 38 4 33Q0 25 12 24Z"/>',
+ '<circle cx="13" cy="20" r="11" fill="#8fdfff"/><circle cx="26" cy="9" r="7" fill="#f4b3f0"/><path stroke="white" stroke-width="3" d="M7 18Q8 14 12 14M23 8L25 6"/>',
+ '<path d="M3 26A15 15 0 0 1 33 26" fill="none" stroke="#ff787d" stroke-width="4"/><path d="M7 26A11 11 0 0 1 29 26" fill="none" stroke="#ffdf7b" stroke-width="4"/><path d="M11 26A7 7 0 0 1 25 26" fill="none" stroke="#65efe2" stroke-width="4"/><g fill="#fff"><ellipse cx="8" cy="27" rx="7" ry="4"/><ellipse cx="28" cy="27" rx="7" ry="4"/></g>',
+ '<path stroke="#a7e3ff" stroke-width="2.6" d="M4 18L14 6M6 25L22 6M8 29L14 22"/><path d="M23 9L26 17L35 18L28 24L30 33L23 28L15 33L17 24L11 18L20 17Z" fill="#ffdc82"/>',
+ '<path d="M23 14H29Q37 18 28 23H24" fill="#ffc076"/><path fill="#ffc076" d="M3 13H27Q27 31 15 31Q3 31 3 13Z"/><path stroke="#fff3db" stroke-width="2.4" d="M2 31H31M12 9Q7 6 12 2M19 9Q14 6 19 2"/>',
+ '<rect x="5" y="5" width="26" height="21" rx="3" fill="#b8c5ff"/><path d="M5 25H31L35 31H1Z" fill="#fff"/><path fill="none" stroke="#665083" stroke-width="2" d="M12 11L17 15L12 19M19 19H24"/>',
+ '<path stroke="#ffd18c" stroke-width="4" d="M6 32L23 15"/><path d="M22 2L26 10L34 12L28 18L29 27L22 22L14 26L16 17L10 12L19 10Z" fill="#ff9ba9"/><path stroke="#fff2cf" stroke-width="2" d="M6 3V11M2 7H10"/>',
+ '<path d="M1 9L35 5L16 32L12 20Z" fill="#c0deff"/><path d="M35 5L12 20L16 32L20 19Z" fill="#839ce7"/><path d="M35 5L20 19L5 16Z" fill="white"/>'
+);
+icons.push(
+ '<path stroke="#ffda9d" stroke-width="5" d="M7 30L21 16"/><circle cx="24" cy="12" r="10" fill="#ffa1ac"/><path stroke="#ffeff1" stroke-width="2" d="M19 11L25 6M22 15L28 9"/>',
+ '<path d="M6 18Q1 7 12 5Q16 5 18 11Q29 0 32 12Q36 19 18 32Z" fill="#ff96b4"/><path d="M8 14Q7 10 12 9" stroke="#ffe8f7" stroke-width="3"/>',
+ '<path fill="#f3c355" d="M17 3L21 14L32 17L21 21L17 33L13 21L2 17L13 13Z"/><path d="M29 1L31 6L36 8L31 10L29 14L27 10L23 8L27 6Z" fill="#fd9aa0"/>',
+ '<path fill="#9eeae9" d="M4 5L19 17L4 30ZM18 5L33 17L18 30Z"/>')
+const titles=['自在散步','枕头大战','你追我赶','传彩球','击个掌','开饭啦','打个盹','堆雪人 · 打雪仗','放鞭炮 · 舞狮','四小只乐队','泡泡大作战','雨后彩虹','流星许愿','阅读下午茶','开工摸鱼','变小魔法','纸飞机接力','翻滚麦克风','大肥鱼交叉步','探头摇摆舞','三舞连播'];
+const captions=['','枕头大战','你追我赶','传彩球','击个掌','开饭啦','打个盹','玩雪','过年','小小乐队','吹泡泡','雨后彩虹','流星许愿','下午茶','开工摸鱼','变小魔法','纸飞机','翻滚麦克风','大肥鱼交叉步','探头摇摆舞','三舞连播'];
+let keys=[];
+function setList(fresh){
+ $('games').className=fresh===2?'dances':'';
+ $('dances').setAttribute('aria-pressed',fresh===2);
+ keys=fresh===2?[17,18,19,20]:fresh?[9,10,11,12,13,14,15,16]:[7,8,1,2,3,4,5,6];
+ $('newset').setAttribute('aria-pressed',fresh===true);$('oldset').setAttribute('aria-pressed',!fresh);
+ $('games').innerHTML=keys.map(n=>'<button data-mode="'+n+'" aria-pressed="'+(scene===n)+'" title="'+titles[n]+'"><svg viewBox="0 0 36 36" stroke="#643f53" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">'+icons[n-1]+'</svg>'+captions[n]+'</button>').join('');
+}
+const bank=/*BANK*/;
+let musicOn=false,track=null,audioFor=-1,blockAudio=false
+function stopMusic(){if(track)track.pause();track=null;audioFor=-1}
+function syncTrack(){
+ if(!musicOn||scene<17||!bank.tracks){if(track)stopMusic();return}
+ if(audioFor!==performanceNo){
+  stopMusic();track=new Audio(bank.tracks[scene-17]);audioFor=performanceNo
+ }
+ if(paused||document.hidden){if(!track.paused)track.pause();return}
+ if(track.paused&&t<danceLength(scene)-.085&&!blockAudio){
+  const current=track;blockAudio=true
+  try{track.currentTime=t}catch{}
+  current.play().catch(()=>{if(current===track)setMusic(false)}).finally(()=>{blockAudio=false})
+ }else if(track.readyState>=3&&!track.seeking&&Math.abs(track.currentTime-t)>.10)track.currentTime=t
+}
+function setMusic(v){musicOn=!!v;$('music').textContent=musicOn?'原声开':'原声关';$('music').setAttribute('aria-pressed',musicOn);syncTrack()}
+const sprites=bank.web.map(src=>{let im=new Image();im.src=src;return im}),wall=new Image();wall.src=bank.wall;
+let boxes=[],scaled=1,paused=false,clock=0,rendered=-1,drag=null,last=0,who=0;
+function draw(id,x,y,h,flip,rotation,alpha,hit){
+ if(alpha<0.01||h<0.6)return;
+ let im=sprites[id],w=im.width*h/im.height;
+ ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y-h/2);if(rotation)ctx.rotate(rotation);if(flip)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();
+ if(hit>=0)boxes.push({x:x-w/2,y:y-h,w,h,hit});
+}
+/*ENGINE*/
+function fit(){
+ const w=innerWidth,h=innerHeight,ratio=Math.min(2.5,devicePixelRatio||1);
+ cvs.width=Math.round(w*ratio);cvs.height=Math.round(h*ratio);scaled=ratio;
+ const bottom=($('sets').getBoundingClientRect().top||$('games').getBoundingClientRect().top);
+ const hh=Math.min(bottom-12,h*.795),size=Math.min(235,w*(w<600?.195:.175),h*.286,(hh-30)/2.40);
+ const y=Math.min(h*.716,hh-size*.32);drag=null;resetRoom(w,hh,size,w/2,y);
+}
+function backdrop(){
+ const w=innerWidth,h=innerHeight;
+ ctx.setTransform(scaled,0,0,scaled,0,0);ctx.globalAlpha=1;
+ const sw=wall.width,sh=wall.height;
+ if(w/h<1.35){let cw=sh*Math.max(1.04,w/h);ctx.drawImage(wall,(sw-cw)/2,0,cw,sh,0,0,w,h)}
+ else ctx.drawImage(wall,0,0,w,h);
+ for(let k=0;k<48;k++){const x=w*frac(.473128*k+0.011*Math.sin(now*0.45+k*2)),y=h*.78*frac(.734*k+now*(.028+.005*(k%6)));ctx.fillStyle='rgba(255,230,156,'+(.2+.45*arc(y/(.78*h)))+')';ctx.beginPath();ctx.arc(x,y,.55+(k%4)*.51,0,2*Math.PI);ctx.fill()}
+}
+function hideMenu(){$('panel').style.display='none'}
+function render(dt){
+ boxes=[];backdrop();stepFrame(dt);syncTrack();
+ if(rendered!==scene+100*danceAll){rendered=scene+100*danceAll;$('activity').textContent=titles[scene];for(const b of $('games').children)b.setAttribute('aria-pressed',Number(b.dataset.mode)===scene||(danceAll===1&&Number(b.dataset.mode)===20))}
+}
+function frame(ts){let dt=clock?Math.min(scene>=17?.5:.06,(ts-clock)/1000):0;clock=ts;if(!paused&&!document.hidden)render(dt);requestAnimationFrame(frame)}
+function pause(value){paused=value;syncTrack();$('pause').setAttribute('aria-label',paused?'继续':'暂停');$('pause').innerHTML=paused?'<svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" style="stroke-width:4px"/></svg>'}
+function chooseAction(n,actorId=-1){drag=null;grabbed=-1;hideMenu();if(n===20)medley();else play(n,actorId,-1);pause(false);render(0)}
+function hit(x,y){let a=boxes.findLast(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h);return a?a.hit:-1}
+function init(){
+ setList(2);$('dances').onclick=()=>setList(2);
+ if(!bank.tracks)$('music').style.display='none'
+ $('music').onclick=()=>setMusic(!musicOn)
+ document.addEventListener('visibilitychange',()=>{clock=0;syncTrack()})
+ $('newset').onclick=()=>setList(true);$('oldset').onclick=()=>setList(false);
+ fit();seed=Math.floor(Math.random()*65000);render(0);$('loading').remove();requestAnimationFrame(frame);
+ $('games').onclick=e=>{const b=e.target.closest('button');if(b)chooseAction(+b.dataset.mode)}
+ $('auto').onclick=()=>{autoPlay=1-autoPlay; $('auto').setAttribute('aria-pressed',!!autoPlay);if(autoPlay){standStill=quiet=0;rest=0;autoDelay=0.7;pause(false)}};
+ $('pause').onclick=()=>pause(!paused);
+ if(!document.fullscreenEnabled)$('full').style.display='none';
+ $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hideMenu();if(e.code==='ArrowRight'&&paused){render(1/120);e.preventDefault()}if(e.code==='Space'&&e.target.tagName!=='BUTTON'){pause(!paused);e.preventDefault()}if(e.key>='1'&&e.key<='8'&&keys[+e.key-1])chooseAction(keys[+e.key-1]);});
+ addEventListener('resize',()=>{let save=scene,time=t,seq=danceAll;fit();if(save){play(save,-1,-1);danceAll=seq;t=time}render(0)});
+ document.addEventListener('pointerdown',e=>{if(!$('panel').contains(e.target))hideMenu()});
+ cvs.onpointerdown=e=>{if(e.button!==0||drag)return;const x=e.clientX,y=e.clientY,i=hit(x,y);if(i<0)return;cvs.setPointerCapture(e.pointerId);drag={x,y,i,p:e.pointerId,live:false};pause(false)};
+ cvs.onpointermove=e=>{let x=e.clientX,y=e.clientY;
+  if(!drag){const k=hit(x,y);cvs.style.cursor=k>=0?'grab':'default';greet(k>=0&&k<4?k:-1);return}
+  if(e.pointerId!==drag.p)return;
+  if(!drag.live&&Math.hypot(x-drag.x,y-drag.y)>4){drag.live=true;dragStart(drag.i,drag.x,drag.y)}
+  if(drag.live){cvs.style.cursor='grabbing';dragging(x,y);render(0)}
+ };
+ function up(e){if(!drag||drag.p!==e.pointerId)return;let d=drag;drag=null;if(d.live)releaseDrag();else if(e.type==='pointerup')pat(d.i%4);render(0);cvs.style.cursor='grab'}
+ cvs.onpointerup=up;cvs.onpointercancel=up;cvs.onlostpointercapture=up;
+ cvs.oncontextmenu=e=>{e.preventDefault();let i=hit(e.clientX,e.clientY);if(i<0)return;who=i%4;$('who').textContent=['DeepSeek · 大肥鱼','GPT · 龙娘','Gemini · 猫娘','Claude · 大小姐'][who];let p=$('panel');p.style.display='block';p.style.left=Math.max(4,Math.min(innerWidth-p.offsetWidth-8,e.clientX))+'px';p.style.top=Math.max(4,Math.min(innerHeight-p.offsetHeight-8,e.clientY))+'px'};
+ $('panel').onclick=e=>{const n=+e.target.dataset.cmd;if(n>0&&n<4)chooseAction(n,who);if(n===9)showNames=1-showNames;if(n===10)showWords=1-showWords;if(n===11)fit();if(n===12)danceFX=1-danceFX;if(n===13){let state=!standStill;stageQuiet(state);standStill=state;pause(false)}hideMenu();render(0)};
+ window.ok=1;
+}
+Promise.all([...sprites,wall].map(im=>im.decode())).then(init).catch(err=>{$('loading').textContent='图片加载失败，请用新版 Edge 或 Chrome 打开完整文件。';console.error(err)});
+</script></body></html>
