@@ -1,0 +1,17 @@
+{
+  "name": "four-little-friends",
+  "private": true,
+  "version": "2.2.0",
+  "scripts": {
+    "assets": "node project/pack.cjs",
+    "web": "node project/web.cjs",
+    "preassets": "node -e \"require('fs').mkdirSync('output',{recursive:true})\"",
+    "preweb": "node -e \"require('fs').mkdirSync('output',{recursive:true})\""
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "sharp": "0.35.6",
+    "pngjs": "7.0.0"
+  },
+  "description": "四小只 · 四人互动桌宠"
+}
