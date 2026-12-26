@@ -11,8 +11,8 @@ static double bubbleUntil,bubbleSince;
 static double seed=98;
 static double sizeFX[4],lean[4],spring[4],tilt[4],popAge[4],hoverTime[4],hoverUntil=0;
 static double tossX,tossY,dragClock,throwAge,flingVX,flingVY;
-static int thrown=-1,bumps,focus=-1,deckIndex=19;
-static int deck[19],danceAll=0,performanceNo=0;
+static int thrown=-1,bumps,focus=-1,deckIndex=20;
+static int deck[20],repeatLove=0,danceAll=0,performanceNo=0;
 static double stageX[4],stageY[4];
 static double mn(double a,double b){return a<b?a:b;}
 static double mx(double a,double b){return a>b?a:b;}
@@ -29,7 +29,7 @@ static void arrange(double x,double y){
 }
 static void resetRoom(double w,double h,double size,double x,double y){
  W=w;H=h;S=mn(size,mn(W/4.83,H/2.68));arrange(x,y);
- grabbed=-1;thrown=-1;scene=0;standStill=0;danceAll=0;t=0;rest=0;autoDelay=0.68;bubbleId=-1;
+ grabbed=-1;thrown=-1;scene=0;standStill=0;danceAll=0;repeatLove=0;t=0;rest=0;autoDelay=0.68;bubbleId=-1;
  for(int i=0;i<4;i++){
   pos[i]=home(i);base[i]=ground;speed[i]=0;phase[i]=0;wave[i]=0;
   facing[i]=i>1;counter[i]=0;tapTime[i]=-8;extra[i]=0;
@@ -50,7 +50,7 @@ static void cast(int a,int b){
 }
 static void startGame(int id,int a,int b){
  if(grabbed!=-1)return;
- performanceNo++;danceAll=0;standStill=0;
+ performanceNo++;danceAll=0;repeatLove=0;standStill=0;
  for(int i=0;i<4;i++){stageX[i]=(pos[i]-center)/S;stageY[i]=(base[i]-ground)/S;}
  scene=id;thrown=-1;t=0;rest=0;bubbleId=-1;rounds++;
  autoDelay=3.2+prng()*3.3;
@@ -64,6 +64,7 @@ static void play(int id,int who,int other){
  quiet=0;startGame(id,who,other);
 }
 static void medley(void){play(17,0,1);danceAll=1;}
+static void loopLove(void){play(20,0,1);repeatLove=1;}
 static void pat(int id){
  if(id<0||id>3)return;
  if(scene==6){startGame(0,id,-1);say(id,LINE_WAKE,1.6);}
@@ -120,14 +121,14 @@ static void stageQuiet(int on){
 }
 static void choose(void){
  // Shuffle a complete set instead of repeatedly drawing the same scene.
- if(deckIndex>=19){
-  for(int i=0;i<19;i++)deck[i]=i+1;
-  for(int j=18;j>0;j--){
+ if(deckIndex>=20){
+  for(int i=0;i<20;i++)deck[i]=i+1;
+  for(int j=19;j>0;j--){
    int k=floorInt(prng()*(j+1)),hold=deck[j];deck[j]=deck[k];deck[k]=hold;
   }
   deckIndex=0;
  }
- if(deck[deckIndex]==previous&&deckIndex<18){
+ if(deck[deckIndex]==previous&&deckIndex<19){
   int h=deck[deckIndex];deck[deckIndex]=deck[deckIndex+1];deck[deckIndex+1]=h;
  }
  int id=deck[deckIndex];deckIndex++;
@@ -433,11 +434,18 @@ static void stepFrame(double delta){
  if(!scene&&autoPlay&&!quiet&&grabbed==-1&&thrown==-1&&rest>autoDelay){
   if(rounds==0)medley();else choose();
  }
- if(scene>=17&&t+1e-9>=danceLength(scene)){
-  if(danceAll&&scene<19){
-   double more=mx(0,t-danceLength(scene));
+ // A name drag may cross a track boundary. Preserve the held handle,
+ // carry fractional frame time and let the new performance re-seek audio.
+ while(scene>=17&&t+1e-9>=danceLength(scene)){
+  double more=mx(0,t-danceLength(scene));
+  int handle=grabbed;
+  grabbed=-1;
+  if(danceAll&&scene<20){
    startGame(scene+1,0,1);danceAll=1;t=more;
+  }else if(scene==20&&repeatLove){
+   loopLove();t=11.72*frac(more/11.72);
   }else startGame(0,0,1);
+  grabbed=handle;
  }
  if(scene>=17){danceStage();return;}
  if(standStill){

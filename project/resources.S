@@ -62,3 +62,7 @@ danceB:
 .globl danceC
 danceC:
 .incbin "build/music3.wav"
+.balign 4
+.globl danceD
+danceD:
+.incbin "build/music4.wav"

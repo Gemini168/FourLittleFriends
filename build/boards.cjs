@@ -10,7 +10,7 @@ const out=process.argv[2]||'output/QA'
 fs.mkdirSync(out,{recursive:true})
 function frames(s,dark,samples){
  const w=4*(s+Math.floor(s/5)),h=s+Math.floor(s/4)
- const data=execFileSync('build/proof',[s,+dark,...samples.flat()].map(String),{maxBuffer:64<<20})
+ const data=execFileSync(process.env.FLF_PROOF||'build/proof',[s,+dark,...samples.flat()].map(String),{maxBuffer:64<<20})
  if(data.length!==4*w*h*samples.length)throw Error('Bad image count')
  for(let j=0;j<data.length;j+=4){const b=data[j];data[j]=data[j+2];data[j+2]=b;data[j+3]=255}
  return {data,w,h}
@@ -36,7 +36,7 @@ function layout(w,h,dark){
 {
  const s=320,{g,fg,sub,tone,text,line,save}=layout(1792,1120,true)
  const row=frames(s,1,[[0,0],[1,0]])
- text('四小只',60,65,44,fg,800);text('2.2    /    站姿对照',222,69,27,tone,700)
+ text('四小只',60,65,44,fg,800);text('2.3    /    站姿对照',222,69,27,tone,700)
  text('同尺度   ·   鞋底对齐   ·   角色高度 320 px',1730,69,23,sub,500,'right')
  line(60,122,1672)
  const left=202,cell=row.w/4
@@ -45,7 +45,7 @@ function layout(w,h,dark){
   const y=192+i*406
   copy(g,row,i,left,y)
   text(i?'分层站姿':'原图正面',60,y+204,27,fg,700)
-  text(i?'2.2 渲染':'三视图',60,y+242,22,sub)
+  text(i?'2.3 渲染':'三视图',60,y+242,22,sub)
   line(60,y+386,1672)
  }
  text('裙下占比',60,1027,24,tone,700)
@@ -53,13 +53,13 @@ function layout(w,h,dark){
   text(((f-e)/(f-a)*100).toFixed(1)+'%',left+(j+.5)*cell,1026,27,fg,700,'center')
  })
  text('按原图标记估算，正中裙摆下缘至鞋底的距离（含鞋）除以人物最高点至鞋底的高度。仅用于自然站姿。',60,1080,20,sub)
- save('四小只-2.2同尺度站姿对照')
+ save('四小只-2.3同尺度站姿对照')
 }
 const poses=[[1,0],[18,3.067],[18,2.593],[17,1.865],[17,4.119],[17,5.168]]
 for(const dark of [true,false]){
  const big=frames(320,dark,poses),small=frames(118,dark,poses)
  const {g,fg,sub,tone,text,line,save}=layout(1872,160+big.h*6+72,dark)
- text('四小只   /   2.2',52,54,36,fg,800)
+ text('四小只   /   2.3',52,54,36,fg,800)
  text('动作检查    ·    '+(dark?'深色':'浅色')+'背景',1820,56,27,tone,700,'right')
  text('每组按大肥鱼、白龙、星猫、大小姐排列。时间为单支舞的动作采样点。',52,107,22,sub)
  text('放大查看   /   320 px',1820,107,22,sub,500,'right')
@@ -75,7 +75,7 @@ for(const dark of [true,false]){
  text('隐藏名牌与舞蹈特效，保留动作道具。各角色使用相同动作时刻，已消除连播中的出场时差。',52,2593,22,sub)
  save('放大320px-'+(dark?'深色':'浅色'))
  const page=layout(766,104+small.h*6+32,dark)
- page.text('四小只   /   2.2',26,36,23,page.fg,800)
+ page.text('四小只   /   2.3',26,36,23,page.fg,800)
  page.text('标准大小   ·   118 px   /   100% 缩放',738,37,17,page.tone,600,'right')
  page.text('请按图片原始尺寸查看。角色顺序与放大图一致。',26,74,15,page.sub)
  for(let j=0;j<poses.length;j++){

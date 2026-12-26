@@ -1,7 +1,7 @@
 {
   "name": "four-little-friends",
   "private": true,
-  "version": "2.2.0",
+  "version": "2.4.1",
   "scripts": {
     "assets": "node project/pack.cjs",
     "web": "node project/web.cjs",

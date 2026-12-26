@@ -1,7 +1,7 @@
 #include "render.h"
 #include "winapi.h"
 #include "../build/music.h"
-extern byte danceA[],danceB[],danceC[];
+extern byte danceA[],danceB[],danceC[],danceD[];
 static int soundOn=0,playingNo=-1,pausedNo=-1;
 static byte resumeAudio[AUDIO_BUFFER];
 static int frozen(void){return scene>=17&&performanceNo==pausedNo;}
@@ -12,14 +12,17 @@ static void stopTrack(void){
  if(playingNo!=-1){PlaySoundW(0,0,0);playingNo=-1;}
 }
 static void soundForFrame(void){
- if(!HAVE_TRACKS||!soundOn||scene<17||frozen()){stopTrack();return;}
+ // The final two seconds of the peek routine are a silent walk home.
+ // Check the end before the performance-number shortcut, including seeks.
+ if(!HAVE_TRACKS||!soundOn||scene<17||scene>20||frozen()||
+    (scene==19&&t>=12.5)||t*192000>=wavData[scene-17]){stopTrack();return;}
  if(playingNo==performanceNo)return;
  stopTrack();
  // Static aligned PCM resources stay valid for the entire async playback.
- str wav=(str)(scene==17?danceA:scene==18?danceB:danceC);
+ str wav=(str)(scene==17?danceA:scene==18?danceB:scene==19?danceC:danceD);
  // A paused dance can be stepped at 120 Hz. On resume start a valid
  // in-memory PCM stream at the corresponding stereo sample.
- if(HAVE_TRACKS&&t>.045){
+ if(HAVE_TRACKS&&t>=1./48000){
   ui hdr=wavHeaders[scene-17],bytes=wavData[scene-17],skip=(ui)(t*48000)*4;
   if(skip>=bytes){playingNo=performanceNo;return;}
   const byte *src=(const byte*)wav;
@@ -33,7 +36,9 @@ static void soundForFrame(void){
  else soundOn=0;
 }
 #define NAME_W L"四小只"
-#define CLASS_W L"SnowFriends.Win64.202612.v22"
+#define CLASS_W L"SnowFriends.Win64.202612.v241"
+#define CMD_MEDLEY 57
+#define CMD_REPEAT_LOVE 58
 #define TRAY_MSG 0x8051
 #define BRING_BACK 0x8052
 #define POPSTYLE 0x80000000u
@@ -60,7 +65,7 @@ static double stampSeconds(void){
 static const u16 *names[]={L"大肥鱼  ·  DeepSeek",L"龙娘  ·  GPT",L"猫娘  ·  Gemini",L"大小姐  ·  Claude"};
 static const u16 *titles[]={L"自由活动",L"枕头大战",L"你追我赶",L"传彩球",L"双双击掌",L"一起吃饭",L"集体午睡",L"堆雪人  +  打雪仗",L"放鞭炮  +  舞狮拜年",
  L"四小只乐队",L"泡泡大作战",L"雨后彩虹",L"流星许愿",L"阅读下午茶",L"开工摸鱼",L"变小魔法",L"纸飞机接力",
- L"01    翻滚麦克风",L"02    大肥鱼交叉步",L"03    探头摇摆舞"};
+ L"01    翻滚麦克风",L"02    大肥鱼交叉步",L"03    探头摇摆舞",L"04    我真的特别爱你"};
 static int steps[]={82,118,158,196};
 extern byte icoStart[],icoEnd[];
 static void fail(ui code,str reason){
@@ -72,14 +77,15 @@ static void fail(ui code,str reason){
  message[n++]='0'+code/10;
  message[n++]='0'+code%10;
  message[n]=0;
- MessageBoxW(0,message,L"四小只 2.2  ·  运行提示",0x10);
+ MessageBoxW(0,message,L"四小只 2.4.1  ·  运行提示",0x10);
  ExitProcess(code);
 }
 static XY cursor(void){
  XY p={0,0};GetCursorPos(&p);p.x-=work.l;p.y-=work.t;return p;
 }
 static void prepare(int reset){
- double ox=center,oy=ground;
+ double ox=center,oy=ground,at=t;
+ int old=scene,encore=danceAll,loop=repeatLove;
  if(!SystemParametersInfoW(48,0,&work,0)){
   work.l=0;work.t=0;work.r=GetSystemMetrics(0);work.b=GetSystemMetrics(1);
  }
@@ -92,6 +98,8 @@ static void prepare(int reset){
  double s=mn(steps[scale]*dpi/96.,264);
  if(reset){ox=w-2.49*s;oy=h-0.38*s;}
  held=-1;resetRoom(w,h,s,ox,oy);
+ // A change of scale or DPI is a layout change, not a new performance.
+ if(!reset&&old>=17){scene=old;t=at;danceAll=encore;repeatLove=loop;}
 }
 static int ensure(int width,int height){
  if(dib&&width<=stride&&height<=rows)return 1;
@@ -157,7 +165,7 @@ static void showRates(void){
  if(realFrames){n+=digits(result+n,realFrames);for(int j=0;unit[j];j++)result[n++]=unit[j];}
  else{str wait=L"统计中";for(int j=0;wait[j];j++)result[n++]=wait[j];}
  for(int j=0;note[j];j++)result[n++]=note[j];
- result[n]=0;MessageBoxW(window,result,L"四小只 2.2  ·  帧率信息",0x40);
+ result[n]=0;MessageBoxW(window,result,L"四小只 2.4.1  ·  帧率信息",0x40);
 }
 static void popup(int who){
  if(inmenu||held>=0||exitNow)return;
@@ -165,8 +173,9 @@ static void popup(int who){
  Handle menu=CreatePopupMenu(),size=CreatePopupMenu(),classic=CreatePopupMenu(),extras=CreatePopupMenu();
  AppendMenuW(menu,1,0,who>=0?names[who]:L"四小只   •   互动桌宠");
  sep(menu);
- add(menu,50,L"三舞连播",danceAll);
- for(int i=17;i<=19;i++)add(menu,30+i,titles[i],scene==i);
+ add(menu,CMD_MEDLEY,L"四舞连播",danceAll);
+ for(int i=17;i<=20;i++)add(menu,30+i,titles[i],scene==i);
+ add(menu,CMD_REPEAT_LOVE,L"单曲循环  ·  我真的特别爱你",repeatLove);
  if(HAVE_TRACKS)add(menu,51,L"舞蹈原声",soundOn);
  if(scene>=17){
   add(menu,53,frozen()?L"继续跳舞":L"暂停舞蹈",0);
@@ -198,11 +207,15 @@ static void popup(int who){
  if(liveMenu)KillTimer(window,2);
  PostMessageW(window,0,0,0);DestroyMenu(menu);
  if(n==27){inmenu=0;DestroyWindow(window);return;}
- if(n==50){if(!visible)awake();medley();}
+ if(n==CMD_MEDLEY){if(!visible)awake();medley();}
+ if(n==CMD_REPEAT_LOVE){
+  if(!visible)awake();
+  if(repeatLove)repeatLove=0;else loopLove();
+ }
  if(n==51&&HAVE_TRACKS){
   soundOn=!soundOn;
   if(!soundOn)stopTrack();
-  else if(scene>=17&&!frozen()){int encore=danceAll;play(scene,0,1);danceAll=encore;}
+  else if(visible)soundForFrame();
  }
  if(n==52)play(0,0,1);
  if(n==53&&scene>=17)pausedNo=frozen()?-1:performanceNo;
@@ -213,7 +226,7 @@ static void popup(int who){
  if(n==55)danceFX=1-danceFX;
  if(n==56){int use=!standStill;stageQuiet(use);standStill=use;}
 
- if(n>=39&&n<=49){if(!visible)awake();play(n-30,who,-1);}
+ if(n>=39&&n<=50){if(!visible)awake();play(n-30,who,-1);}
  if(n>0&&n<=8){if(!visible)awake();play(n,who,-1);}
  if(n==12){standStill=0;if(quiet){quiet=0;autoPlay=1;}else autoPlay=1-autoPlay;rest=0;autoDelay=0.75;}
  if(n==13)stageQuiet(!quiet);
@@ -223,15 +236,15 @@ static void popup(int who){
  if(n==17){prepare(1);awake();}
  if(n==18){if(visible){stopTrack();if(scene>=17)play(0,0,1);ShowWindow(window,0);visible=0;}else awake();}
  if(n>=20&&n<=23){
-  int old=scene,encore=danceAll,keep=frozen(),stand=standStill;
-  double at=t;scale=n-20;prepare(0);if(old)play(old,-1,-1);danceAll=encore;
-  if(keep){t=at;pausedNo=performanceNo;}standStill=stand;if(!visible)awake();
+  int old=scene,stand=standStill;
+  scale=n-20;prepare(0);if(old>0&&old<17)play(old,-1,-1);
+  standStill=stand;if(!visible)awake();
  }
  if(n==29||n==26){
   if(visible&&scene>=17)SetTimer(window,2,8,0);
  }
  if(n==29)showRates();
- if(n==26)MessageBoxW(window,L"单击摸头，拖到伙伴身边击掌，快速甩出会弹跳。\n拖动名牌可以移动整组。右键选节目、调整大小或退出。\n双击系统托盘里的大肥鱼可显示桌宠并关闭鼠标穿透。\n\n右键可选三舞连播、暂停和下一帧。默认静音。全程离线。\n形象原型：上善无形、ZipZipPipe。Q 版参考：SelinLee。\n参照四张角色三视图重新制作动作。\n请仅作个人非商业使用，授权与来源见压缩包说明。",L"四小只 2.2  ·  玩法与署名",0x40);
+ if(n==26)MessageBoxW(window,L"单击摸头，拖到伙伴身边击掌，快速甩出会弹跳。\n拖动名牌可以移动整组。右键选节目、调整大小或退出。\n双击系统托盘里的大肥鱼可显示桌宠并关闭鼠标穿透。\n\n右键可选四舞连播、暂停和下一帧。默认静音。全程离线。\n选「单曲循环」重播《我真的特别爱你》，再选一次可取消。\n形象原型：上善无形、ZipZipPipe。Q 版参考：SelinLee。\n参照四张角色三视图重新制作动作。\n请仅作个人非商业使用，授权与来源见压缩包说明。",L"四小只 2.4.1  ·  玩法与署名",0x40);
  if(n==29||n==26)KillTimer(window,2);
  if(visible)render(0);
  lastTick=stampSeconds();sampleFrames=0;sampleStamp=lastTick;inmenu=0;interval();
@@ -344,7 +357,7 @@ static void messageLoop(void){
 }
 void start(void){
  self=GetModuleHandleW(0);SetProcessDPIAware();
- mutex=CreateMutexW(0,0,L"Local\\SnowFriends.Simple.2026.12.v22");
+ mutex=CreateMutexW(0,0,L"Local\\SnowFriends.Simple.2026.12.v241");
  if(mutex&&GetLastError()==183){
   Handle prev=FindWindowW(CLASS_W,0);
   if(!prev||!PostMessageW(prev,BRING_BACK,0,0))

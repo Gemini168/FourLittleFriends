@@ -181,7 +181,24 @@ async function compile(){
   g.fillStyle='#fff';g.beginPath();g.ellipse(width*.50,height*.66,width*.55,height*.436,0,0,Math.PI*2);g.fill()
   images.push(await sharp(src).composite([{input:c.toBuffer('image/png'),blend:'dest-in'}]).png().toBuffer())
  }
+ await require('./hands.cjs')(images,ids)
  await require('./atelier.cjs')(images,ids)
+ await require('./tumble.cjs')(images,ids)
+ require('./fan-art.cjs')(images,ids)
+ // Knee-to-hip underlays. Fixed width in model space, round overlapping
+ // ends. Different lengths represent foreshortening, not scaling the legs.
+ ids.JOINT=images.length
+ for(let i=0;i<4;i++)for(let n=0;n<29;n++){
+  const w=[56,55,68,58][i],h=w+n*10+6
+  const c=createCanvas(w+6,h),g=c.getContext('2d')
+  const skin=g.createLinearGradient(0,0,w,0)
+  skin.addColorStop(0,['#c6bfd7','#dbc8d2','#ecbcae','#e5caba'][i])
+  skin.addColorStop(.45,['#fdfaff','#fffdfa','#fff1e5','#fff7e9'][i])
+  skin.addColorStop(1,['#ded2e7','#e3d7e3','#ffdcca','#f6ded3'][i])
+  g.fillStyle=skin;g.strokeStyle=['#615577','#836782','#935867','#915750'][i];g.lineWidth=2.25
+  g.beginPath();g.roundRect(3,3,w,h-6,w/2);g.fill();g.stroke()
+  images.push(c.toBuffer('image/png'))
+ }
  require('./rig.cjs')(pen);require('./music.cjs')();require('./cues.cjs')()
  const packed=[],web=[],meta=[],pyramid=[],first=[];let at=0
  for(let i=0;i<images.length;i++){

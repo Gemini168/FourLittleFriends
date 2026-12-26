@@ -1,10 +1,10 @@
 @echo off
 setlocal
 chcp 65001 >nul
-title FourFriends 2.2 - Startup check
+title FourFriends 2.4.1 - Startup check
 pushd "%~dp0"
 if errorlevel 1 goto patherror
-echo 四小只 2.2   启动诊断
+echo 四小只 2.4.1   启动诊断
 echo.
 if not exist ".\四小只.exe" goto missing
 echo 正在启动。桌宠运行时，这个窗口会等待。

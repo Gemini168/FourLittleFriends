@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN">
-<!-- 四小只 · 个人非商业使用。鲸鱼娘原型为上善无形的溟月，DeepSeek 二次设计和其他角色形象出自 ZipZipPipe。Q 版三视图由 SelinLee 制作，https://selinlee.github.io/ai-moe-atlas/zh/chibi/ 。本作使用四张三视图分层，补绘了动作及道具。大肥鱼衍生形象沿用 CC BY-NC-SA 4.0，https://creativecommons.org/licenses/by-nc-sa/4.0/ 。其余角色保留原作者署名和非商业分享条件。 --><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>四小只 2.2 · 水岸舞会</title>
+<!-- 四小只 · 个人非商业使用。鲸鱼娘原型为上善无形的溟月，DeepSeek 二次设计和其他角色形象出自 ZipZipPipe。Q 版三视图由 SelinLee 制作，https://selinlee.github.io/ai-moe-atlas/zh/chibi/ 。本作使用四张三视图分层，补绘了动作及道具。大肥鱼衍生形象沿用 CC BY-NC-SA 4.0，https://creativecommons.org/licenses/by-nc-sa/4.0/ 。其余角色保留原作者署名和非商业分享条件。 --><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>四小只 2.4.1 · 水岸舞会</title>
 <style>
-*{box-sizing:border-box}html,body{padding:0;margin:0;overflow:hidden;background:#27376b;color:white;font-family:"Microsoft Yahei","Noto Sans CJK SC",system-ui,sans-serif}body{height:100dvh;user-select:none;-webkit-user-select:none}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}button{color:inherit;cursor:pointer;border:0;background:none;font:inherit;display:flex;justify-content:center;align-items:center;transition:background .2s, transform .2s,padding .2s;white-space:nowrap;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #f9c677;outline-offset:3px}button:hover{background:#ffffff22}button:active{transform:translateY(2px)}header{position:absolute;top:max(22px,env(safe-area-inset-top));left:3.5%;right:3.5%;display:flex;align-items:center;gap:11px;pointer-events:none;text-shadow:0 2px 9px #17234866}header button{pointer-events:all}header b{font-weight:850;font-size:clamp(21px,2.25vw,34px);letter-spacing:.06em}.mark{width:42px;height:42px;filter:drop-shadow(0 3px 4px #16205155);transform:rotate(-13deg)}#activity{font-size:14px;border-left:1px solid #ffffff73;padding-left:17px;margin-left:7px;color:#edf5ff;letter-spacing:.08em;font-weight:500}
+*{box-sizing:border-box}html,body{padding:0;margin:0;overflow:hidden;background:#27376b;color:white;font-family:"Microsoft Yahei","Noto Sans CJK SC",system-ui,sans-serif}body{height:100dvh;user-select:none;-webkit-user-select:none}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}button{color:inherit;cursor:pointer;border:0;background:none;font:inherit;display:flex;justify-content:center;align-items:center;transition:transform .2s,padding .2s;white-space:nowrap;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #f9c677;outline-offset:3px}button:hover{background:#ffffff22}button:active{transform:translateY(2px)}header{position:absolute;top:max(22px,env(safe-area-inset-top));left:3.5%;right:3.5%;display:flex;align-items:center;gap:11px;pointer-events:none;text-shadow:0 2px 9px #17234866}header button{pointer-events:all}header b{font-weight:850;font-size:clamp(21px,2.25vw,34px);letter-spacing:.06em}.mark{width:42px;height:42px;filter:drop-shadow(0 3px 4px #16205155);transform:rotate(-13deg)}#activity{font-size:14px;border-left:1px solid #ffffff73;padding-left:17px;margin-left:7px;color:#edf5ff;letter-spacing:.08em;font-weight:500}
 .hbtn{background:#1d265594;border:1px solid #f2f5ff40;backdrop-filter:blur(10px);border-radius:30px;height:42px;width:42px;padding:0}.hbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 #auto{margin-left:auto;width:auto;font-size:14px;font-weight:550;gap:9px;padding:0 15px}#auto i{position:relative;background:#8e97ad;width:29px;height:17px;border-radius:12px}#auto i:before{content:'';position:absolute;top:3px;left:3px;background:white;width:11px;height:11px;border-radius:50%;transition:transform .18s}#auto[aria-pressed=true] i{background:#40bfac}#auto[aria-pressed=true] i:before{transform:translateX(12px)}
 footer{position:absolute;left:50%;bottom:max(2.6vh,env(safe-area-inset-bottom));transform:translateX(-50%);text-align:center;max-width:98%;display:grid;justify-items:center;gap:clamp(6px,1.35vh,16px)}
@@ -23,11 +23,16 @@ nav button{font-size:clamp(12px,1.1vw,16px);font-weight:650;letter-spacing:.025e
 @media(max-height:410px){#sets{position:absolute;right:0;bottom:calc(100% + 8px)}#sets button{font-size:11px;padding:1px 8px}#sets svg{display:none}nav button{font-size:10px}}
 #music{width:auto;padding:0 14px;gap:7px;font-size:14px;font-weight:650}
 #music[aria-pressed=true]{background:#fff0bc;color:#35305b}
-nav.dances{grid-template-columns:repeat(4,1fr);width:min(586px,94vw)}
+nav.dances{grid-template-columns:repeat(6,minmax(0,1fr));width:min(836px,95vw)}
 nav.dances button{padding:9px 4px}
 @media(max-width:720px){#music{font-size:12px;padding:0 9px}#auto{padding:0 8px;font-size:12px}header b{font-size:18px}header .mark{display:none}#sets button{padding:3px 11px}nav.dances button{font-size:clamp(10px,3.1vw,13px)}}
 @media(max-width:365px){#auto i{display:none}#auto[aria-pressed=true]{color:#ffdfa8}#sets button{padding:4px 7px}#hint{font-size:10px}}
-@media(max-height:530px){nav.dances button{padding:4px}}
+nav.dances button{letter-spacing:0}
+@media(max-width:720px){nav.dances{grid-template-columns:repeat(3,minmax(0,1fr));max-width:458px}nav.dances button{padding:6px 2px}}
+@media(max-height:530px){nav.dances button{padding:4px 1px}}
+@media(max-height:530px) and (min-width:560px){nav.dances{max-width:836px;grid-template-columns:repeat(6,minmax(0,1fr))}nav.dances button{font-size:clamp(10px,1.5vw,13px)}}
+@media(max-width:350px){header{gap:4px}#auto,#music{padding:0 6px}header b{font-size:16px}}
+#panel{max-height:calc(100dvh - 16px);overflow:auto}
 </style></head>
 <body>
 <canvas id="stage" aria-label="四位桌宠，可以点按或拖动"></canvas>
@@ -37,7 +42,7 @@ nav.dances button{padding:9px 4px}
 <button id="pause" class="hbtn" title="空格暂停，右方向键前进一帧" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" style="stroke-width:4px"/></svg></button>
 <button id="full" class="hbtn" aria-label="切换全屏" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
 </header>
-<footer><div id="sets" role="group" aria-label="节目单"><button id="dances" aria-pressed="true">三支舞</button><button id="newset" aria-pressed="false"><svg viewBox="0 0 20 20"><path fill="#ed8c44" d="M9 1Q10 9 18 10Q10 11 9 19Q8 11 1 10Q8 9 9 1Z"/><path fill="#fad26d" d="M16 0L17 3L20 4L17 5L16 8L15 5L12 4L15 3Z"/></svg>趣味节目</button><button id="oldset" aria-pressed="false">经典互动</button></div><nav id="games" aria-label="选择互动"></nav><div id="hint">拖近击掌　·　甩出弹跳　·　拖名牌移动全员</div></footer>
+<footer><div id="sets" role="group" aria-label="节目单"><button id="dances" aria-pressed="true">四支舞</button><button id="newset" aria-pressed="false"><svg viewBox="0 0 20 20"><path fill="#ed8c44" d="M9 1Q10 9 18 10Q10 11 9 19Q8 11 1 10Q8 9 9 1Z"/><path fill="#fad26d" d="M16 0L17 3L20 4L17 5L16 8L15 5L12 4L15 3Z"/></svg>趣味节目</button><button id="oldset" aria-pressed="false">经典互动</button></div><nav id="games" aria-label="选择互动"></nav><div id="hint">拖近击掌　·　甩出弹跳　·　拖名牌移动全员</div></footer>
 <div id="panel"><span id="who"></span><button data-cmd="1">发起枕头大战</button><button data-cmd="2">带头追逐</button><button data-cmd="3">先传彩球</button><button data-cmd="9">显示或隐藏名字</button><button data-cmd="10">显示或隐藏对白</button><button data-cmd="12">显示或隐藏舞蹈特效</button><button data-cmd="13">站姿对照</button><button data-cmd="11">回到中间</button></div>
 <div id="loading">小伙伴们正在集合…</div>
 <script>
@@ -68,48 +73,89 @@ icons.push(
  '<path stroke="#ffda9d" stroke-width="5" d="M7 30L21 16"/><circle cx="24" cy="12" r="10" fill="#ffa1ac"/><path stroke="#ffeff1" stroke-width="2" d="M19 11L25 6M22 15L28 9"/>',
  '<path d="M6 18Q1 7 12 5Q16 5 18 11Q29 0 32 12Q36 19 18 32Z" fill="#ff96b4"/><path d="M8 14Q7 10 12 9" stroke="#ffe8f7" stroke-width="3"/>',
  '<path fill="#f3c355" d="M17 3L21 14L32 17L21 21L17 33L13 21L2 17L13 13Z"/><path d="M29 1L31 6L36 8L31 10L29 14L27 10L23 8L27 6Z" fill="#fd9aa0"/>',
- '<path fill="#9eeae9" d="M4 5L19 17L4 30ZM18 5L33 17L18 30Z"/>')
-const titles=['自在散步','枕头大战','你追我赶','传彩球','击个掌','开饭啦','打个盹','堆雪人 · 打雪仗','放鞭炮 · 舞狮','四小只乐队','泡泡大作战','雨后彩虹','流星许愿','阅读下午茶','开工摸鱼','变小魔法','纸飞机接力','翻滚麦克风','大肥鱼交叉步','探头摇摆舞','三舞连播'];
-const captions=['','枕头大战','你追我赶','传彩球','击个掌','开饭啦','打个盹','玩雪','过年','小小乐队','吹泡泡','雨后彩虹','流星许愿','下午茶','开工摸鱼','变小魔法','纸飞机','翻滚麦克风','大肥鱼交叉步','探头摇摆舞','三舞连播'];
+ '<path fill="#f595af" d="M17 32Q1 22 3 12Q5 3 14 6L18 10Q24 1 31 7Q40 16 17 32Z"/><path d="M9 16Q11 13 13 16M22 16Q24 13 26 16M15 20Q18 24 21 20" stroke-width="2" fill="none"/><path d="M27 1V9M23 5H31" stroke="#fff2ba" stroke-width="2.6"/>',
+ '<path fill="#9eeae9" d="M4 5L19 17L4 30ZM18 5L33 17L18 30Z"/>',
+ '<path d="M4 18A11 11 0 0 1 15 7H28L24 3M32 18A11 11 0 0 1 21 29H8L12 33" stroke="#ffdf99" stroke-width="3" fill="none"/><path d="M18 25Q6 16 13 13Q16 12 18 15Q23 10 25 15Q26 19 18 25Z" fill="#ff9bb8"/>')
+const titles=['自在散步','枕头大战','你追我赶','传彩球','击个掌','开饭啦','打个盹','堆雪人 · 打雪仗','放鞭炮 · 舞狮','四小只乐队','泡泡大作战','雨后彩虹','流星许愿','阅读下午茶','开工摸鱼','变小魔法','纸飞机接力','翻滚麦克风','大肥鱼交叉步','探头摇摆舞','我真的特别爱你','四舞连播','单曲循环 · 我真的特别爱你'];
+const captions=['','枕头大战','你追我赶','传彩球','击个掌','开饭啦','打个盹','玩雪','过年','小小乐队','吹泡泡','雨后彩虹','流星许愿','下午茶','开工摸鱼','变小魔法','纸飞机','翻滚麦克风','大肥鱼交叉步','探头摇摆舞','我真的特别爱你','四舞连播','单曲循环'];
 let keys=[];
+function selected(n){return n===scene||(n===21&&!!danceAll)||(n===22&&!!repeatLove)}
 function setList(fresh){
  $('games').className=fresh===2?'dances':'';
  $('dances').setAttribute('aria-pressed',fresh===2);
- keys=fresh===2?[17,18,19,20]:fresh?[9,10,11,12,13,14,15,16]:[7,8,1,2,3,4,5,6];
+ keys=fresh===2?[17,18,19,20,21,22]:fresh?[9,10,11,12,13,14,15,16]:[7,8,1,2,3,4,5,6];
  $('newset').setAttribute('aria-pressed',fresh===true);$('oldset').setAttribute('aria-pressed',!fresh);
- $('games').innerHTML=keys.map(n=>'<button data-mode="'+n+'" aria-pressed="'+(scene===n)+'" title="'+titles[n]+'"><svg viewBox="0 0 36 36" stroke="#643f53" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">'+icons[n-1]+'</svg>'+captions[n]+'</button>').join('');
+ $('games').innerHTML=keys.map(n=>'<button data-mode="'+n+'" aria-pressed="'+selected(n)+'" aria-label="'+titles[n]+'" title="'+titles[n]+'"><svg viewBox="0 0 36 36" stroke="#643f53" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">'+icons[n-1]+'</svg>'+captions[n]+'</button>').join('');
 }
 const bank=/*BANK*/;
-let musicOn=false,track=null,audioFor=-1,blockAudio=false
-function stopMusic(){if(track)track.pause();track=null;audioFor=-1}
-function syncTrack(){
- if(!musicOn||scene<17||!bank.tracks){if(track)stopMusic();return}
- if(audioFor!==performanceNo){
-  stopMusic();track=new Audio(bank.tracks[scene-17]);audioFor=performanceNo
- }
- if(paused||document.hidden){if(!track.paused)track.pause();return}
- if(track.paused&&t<danceLength(scene)-.085&&!blockAudio){
-  const current=track;blockAudio=true
-  try{track.currentTime=t}catch{}
-  current.play().catch(()=>{if(current===track)setMusic(false)}).finally(()=>{blockAudio=false})
- }else if(track.readyState>=3&&!track.seeking&&Math.abs(track.currentTime-t)>.10)track.currentTime=t
+let musicOn=false,track=null,audioFor=-1,output=null,epoch=0
+const decoded=[],pending=[]
+function stopMusic(){
+ if(track){track.stop();track.disconnect();track=null}
+ audioFor=-1
 }
-function setMusic(v){musicOn=!!v;$('music').textContent=musicOn?'原声开':'原声关';$('music').setAttribute('aria-pressed',musicOn);syncTrack()}
+function syncTrack(){
+ if(!musicOn||scene<17||paused||document.hidden||!output||output.state!=='running'){
+  if(track)stopMusic()
+  return
+ }
+ // Scene 19 has a silent two-second walk after the 12.50 s track.
+ if(scene===19&&t>=12.5){if(track)stopMusic();return}
+ const index=scene-17
+ if(track&&audioFor===performanceNo&&Math.abs(output.currentTime-epoch-t)<.045)return
+ stopMusic()
+ if(!decoded[index]){
+  if(!pending[index]){
+   // Decode only the selected local PCM file. Its starting offset is resolved
+   // on the first animation frame AFTER decoding, including a mid-dance enable.
+   const bytes=Uint8Array.from(atob(bank.tracks[index].split(',')[1]),c=>c.charCodeAt(0))
+   pending[index]=output.decodeAudioData(bytes.buffer).then(b=>{decoded[index]=b}).catch(()=>{
+    pending[index]=null;setMusic(false)
+   })
+  }
+  return
+ }
+ const buf=decoded[index]
+ if(t>=buf.duration)return
+ const sample=Math.floor(t*buf.sampleRate)/buf.sampleRate
+ track=output.createBufferSource();track.buffer=buf;track.connect(output.destination)
+ audioFor=performanceNo;epoch=output.currentTime-sample
+ track.start(output.currentTime,sample,Math.min(buf.duration,scene===19?12.5:danceLength(scene))-sample)
+}
+function setMusic(v){
+ musicOn=!!v&&!!bank.tracks
+ if(musicOn){
+  try{
+   if(!output)output=new AudioContext({latencyHint:'interactive',sampleRate:48000})
+   output.resume().catch(()=>setMusic(false))
+  }catch{musicOn=false}
+ }
+ $('music').textContent=musicOn?'原声开':'原声关'
+ $('music').setAttribute('aria-pressed',musicOn);syncTrack()
+}
 const sprites=bank.web.map(src=>{let im=new Image();im.src=src;return im}),wall=new Image();wall.src=bank.wall;
 let boxes=[],scaled=1,paused=false,clock=0,rendered=-1,drag=null,last=0,who=0;
+let cutX=-100000
+function curtain(x){cutX=x}
 function draw(id,x,y,h,flip,rotation,alpha,hit){
  if(alpha<0.01||h<0.6)return;
  let im=sprites[id],w=im.width*h/im.height;
- ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y-h/2);if(rotation)ctx.rotate(rotation);if(flip)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();
- if(hit>=0)boxes.push({x:x-w/2,y:y-h,w,h,hit});
+ ctx.save();if(cutX>-99999){ctx.beginPath();ctx.rect(cutX,-10000,20000,20000);ctx.clip()}ctx.globalAlpha=alpha;ctx.translate(x,y-h/2);if(rotation)ctx.rotate(rotation);if(flip)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();
+ if(hit>=0)boxes.push({x,y:y-h/2,w,h,hit,flip,rotation,id,cutX});
 }
 /*ENGINE*/
-function fit(){
+function fit(preserve=false){
+ const old=scene,at=t,sequence=danceAll,loop=repeatLove,stand=standStill;
  const w=innerWidth,h=innerHeight,ratio=Math.min(2.5,devicePixelRatio||1);
  cvs.width=Math.round(w*ratio);cvs.height=Math.round(h*ratio);scaled=ratio;
  const bottom=($('sets').getBoundingClientRect().top||$('games').getBoundingClientRect().top);
  const hh=Math.min(bottom-12,h*.795),size=Math.min(235,w*(w<600?.195:.175),h*.286,(hh-30)/2.40);
  const y=Math.min(h*.716,hh-size*.32);drag=null;resetRoom(w,hh,size,w/2,y);
+ if(preserve){
+  if(old>=17){scene=old;t=at;danceAll=sequence;repeatLove=loop}
+  else if(old){play(old,-1,-1);t=at}
+  standStill=stand
+ }
 }
 function backdrop(){
  const w=innerWidth,h=innerHeight;
@@ -122,12 +168,42 @@ function backdrop(){
 function hideMenu(){$('panel').style.display='none'}
 function render(dt){
  boxes=[];backdrop();stepFrame(dt);syncTrack();
- if(rendered!==scene+100*danceAll){rendered=scene+100*danceAll;$('activity').textContent=titles[scene];for(const b of $('games').children)b.setAttribute('aria-pressed',Number(b.dataset.mode)===scene||(danceAll===1&&Number(b.dataset.mode)===20))}
+ const state=scene+100*danceAll+200*repeatLove
+ if(rendered!==state){
+  rendered=state
+  $('activity').textContent=titles[scene]+(repeatLove?' · 单曲循环':'')
+  for(const b of $('games').children)b.setAttribute('aria-pressed',selected(Number(b.dataset.mode)))
+ }
 }
 function frame(ts){let dt=clock?Math.min(scene>=17?.5:.06,(ts-clock)/1000):0;clock=ts;if(!paused&&!document.hidden)render(dt);requestAnimationFrame(frame)}
 function pause(value){paused=value;syncTrack();$('pause').setAttribute('aria-label',paused?'继续':'暂停');$('pause').innerHTML=paused?'<svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" style="stroke-width:4px"/></svg>'}
-function chooseAction(n,actorId=-1){drag=null;grabbed=-1;hideMenu();if(n===20)medley();else play(n,actorId,-1);pause(false);render(0)}
-function hit(x,y){let a=boxes.findLast(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h);return a?a.hit:-1}
+function chooseAction(n,actorId=-1){
+ drag=null;grabbed=-1;hideMenu()
+ if(n===22&&repeatLove){repeatLove=0;render(0);return}
+ if(n===21)medley()
+ else if(n===22)loopLove()
+ else play(n,actorId,-1)
+ pause(false);render(0)
+}
+const opacity=new Map()
+function hit(x,y){
+ for(let i=boxes.length-1;i>=0;i--){
+  const r=boxes[i]; if(x<r.cutX)continue
+  const c=Math.cos(r.rotation),s=Math.sin(r.rotation),dx=x-r.x,dy=y-r.y
+  const u=.5+(dx*c+dy*s)/r.w,v=.5+(dy*c-dx*s)/r.h
+  if(u<0||v<0||u>=1||v>=1)continue
+  if(!document.createElement)return r.hit
+  const im=sprites[r.id],w=im.width,h=im.height
+  if(!opacity.has(r.id)){
+   const cv=document.createElement('canvas');cv.width=w;cv.height=h
+   const g=cv.getContext('2d');g.drawImage(im,0,0)
+   opacity.set(r.id,g.getImageData(0,0,w,h).data)
+  }
+  let px=Math.floor(u*w);if(r.flip)px=w-1-px
+  if(opacity.get(r.id)[4*(Math.floor(v*h)*w+px)+3]>18)return r.hit
+ }
+ return -1
+}
 function init(){
  setList(2);$('dances').onclick=()=>setList(2);
  if(!bank.tracks)$('music').style.display='none'
@@ -141,7 +217,7 @@ function init(){
  if(!document.fullscreenEnabled)$('full').style.display='none';
  $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hideMenu();if(e.code==='ArrowRight'&&paused){render(1/120);e.preventDefault()}if(e.code==='Space'&&e.target.tagName!=='BUTTON'){pause(!paused);e.preventDefault()}if(e.key>='1'&&e.key<='8'&&keys[+e.key-1])chooseAction(keys[+e.key-1]);});
- addEventListener('resize',()=>{let save=scene,time=t,seq=danceAll;fit();if(save){play(save,-1,-1);danceAll=seq;t=time}render(0)});
+ addEventListener('resize',()=>{fit(true);render(0)});
  document.addEventListener('pointerdown',e=>{if(!$('panel').contains(e.target))hideMenu()});
  cvs.onpointerdown=e=>{if(e.button!==0||drag)return;const x=e.clientX,y=e.clientY,i=hit(x,y);if(i<0)return;cvs.setPointerCapture(e.pointerId);drag={x,y,i,p:e.pointerId,live:false};pause(false)};
  cvs.onpointermove=e=>{let x=e.clientX,y=e.clientY;

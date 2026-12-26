@@ -4,11 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include "../project/desktop.c"
-byte icoStart[10],icoEnd[1],danceA[AUDIO_BUFFER],danceB[AUDIO_BUFFER],danceC[AUDIO_BUFFER];
+byte icoStart[10],icoEnd[1],danceA[AUDIO_BUFFER],danceB[AUDIO_BUFFER],danceC[AUDIO_BUFFER],danceD[AUDIO_BUFFER];
 static int sounding,trackCount;
 int PlaySoundW(str wave,Handle mod,ui flags){
  assert(!mod);if(!wave){assert(!flags);sounding=0;return 1;}
- assert(flags==7);sounding=wave==(str)danceA?1:wave==(str)danceB?2:wave==(str)danceC?3:wave==(str)resumeAudio?scene-16:0;
+ assert(flags==7);sounding=wave==(str)danceA?1:wave==(str)danceB?2:wave==(str)danceC?3:wave==(str)danceD?4:wave==(str)resumeAudio?scene-16:0;
  assert(sounding>0);trackCount++;return 1;
 }
 static Handle fake=(Handle)351;
@@ -46,8 +46,18 @@ int SetForegroundWindow(Handle a){return 1;}
 word SetTimer(Handle h,word id,ui d,void *unused){assert(id==1||id==2);if(id==1)timerDelay=d;return id;}
 int KillTimer(Handle h,word id){return 1;}
 Handle CreatePopupMenu(void){return fake;}
-int AppendMenuW(Handle h,ui flags,word id,str text){nMenu++;return 1;}
-int TrackPopupMenu(Handle h,ui flags,int x,int y,int z,Handle a,Rect*r){assert(nMenu>20);nMenu=0;return choice;}
+static int danceItems;
+int AppendMenuW(Handle h,ui flags,word id,str text){
+ nMenu++;
+ if(id>=47&&id<=50) danceItems|=1<<(id-47);
+ if(id==CMD_MEDLEY)danceItems|=16;
+ if(id==CMD_REPEAT_LOVE)danceItems|=32;
+ if(id==51)danceItems|=64;
+ return 1;
+}
+int TrackPopupMenu(Handle h,ui flags,int x,int y,int z,Handle a,Rect*r){
+ assert(nMenu>20&&danceItems==(HAVE_TRACKS?127:63));nMenu=danceItems=0;return choice;
+}
 int DestroyMenu(Handle m){return 1;}
 int UpdateLayeredWindow(Handle h,Handle b,XY*dst,XY*sz,Handle dc1,XY*o,ui col,const byte*bf,ui flag){
  assert(h==fake&&dc1==fake&&flag==2&&bf[3]==1&&bf[2]==255);assert(sz->x<=stride&&sz->y<=rows&&frameNo<10000);
@@ -119,30 +129,72 @@ int GetMessageW(Msg*msg,Handle h,ui a,ui b){
  menuChoice(16);assert(through&&passMode==32);event(fake,TRAY_MSG,1,0x203);assert(!through&&!passMode);
  menuChoice(18);assert(!visible&&!shown);menuChoice(18);assert(visible&&shown);
  menuChoice(23);assert(S==196);menuChoice(20);assert(S==82);menuChoice(21);assert(S==118);
- for(int i=1;i<=19;i++){menuChoice(i<9?i:i+30);timerPulses(15);assert(scene==i);}
- menuChoice(50);assert(scene==17&&danceAll);
+ for(int i=1;i<=20;i++){menuChoice(i<9?i:i+30);timerPulses(15);assert(scene==i&&!repeatLove&&!danceAll);}
+ t=11.717;timerPulses(1);assert(!scene&&!repeatLove);
+ menuChoice(CMD_REPEAT_LOVE);assert(scene==20&&repeatLove&&!danceAll&&t==0);
+ timerPulses(30);int take=performanceNo;double when=t;
+ menuChoice(22);assert(t==when&&performanceNo==take&&repeatLove&&scene==20);
+ event(fake,0x2e0,0,0);assert(t==when&&performanceNo==take&&repeatLove&&scene==20);
+ menuChoice(53);menuChoice(21);assert(frozen()&&t==when&&repeatLove);
+ t=11.716;menuChoice(54);
+ assert(frozen()&&t>=0&&t<.009&&scene==20&&repeatLove&&performanceNo!=take);
+ menuChoice(53);timerPulses(2);assert(!frozen()&&scene==20&&repeatLove);
+ when=t;menuChoice(CMD_REPEAT_LOVE);assert(!repeatLove&&scene==20&&t==when);
+ t=11.717;timerPulses(1);assert(!scene);
+ menuChoice(CMD_REPEAT_LOVE);menuChoice(50);assert(scene==20&&!repeatLove&&!danceAll);
+ menuChoice(CMD_REPEAT_LOVE);menuChoice(CMD_MEDLEY);assert(scene==17&&danceAll&&!repeatLove);
+ for(int i=17;i<=20;i++){
+  t=danceLength(i)-.003;timerPulses(1);
+  assert(scene==(i<20?i+1:0)&&!!danceAll==(i<20));
+ }
+ menuChoice(CMD_MEDLEY);assert(scene==17&&danceAll);
  if(HAVE_TRACKS){
   menuChoice(51);assert(sounding==1&&soundOn&&danceAll);timerPulses(13);assert(trackCount==1);
   t=7.823;timerPulses(1);assert(scene==18&&sounding==2&&danceAll);
-  t=14.599;timerPulses(1);assert(scene==19&&sounding==3&&trackCount==3);
-  t=12.497;timerPulses(1);assert(scene==0&&!danceAll&&!sounding);
+  t=14.549;timerPulses(1);assert(scene==19&&sounding==3&&trackCount==3);
+  t=12.497;timerPulses(1);assert(scene==20&&danceAll&&sounding==4&&trackCount==4);
+  t=11.717;timerPulses(1);assert(!scene&&!danceAll&&!sounding);
+  menuChoice(CMD_REPEAT_LOVE);assert(sounding==4&&trackCount==5);
+  for(int turn=0;turn<3;turn++){
+   int beforeLoop=performanceNo;
+   t=11.717;timerPulses(1);
+   assert(scene==20&&repeatLove&&sounding==4&&trackCount==6+turn&&performanceNo!=beforeLoop);
+  }
+  menuChoice(22);menuChoice(21);assert(sounding==4&&trackCount==8);
+  menuChoice(52);assert(!sounding&&!scene&&!repeatLove);
   menuChoice(49);assert(scene==19&&sounding==3);timerPulses(6);menuChoice(52);assert(!sounding&&!scene);
   menuChoice(48);assert(sounding==2);menuChoice(18);assert(!visible&&!sounding);menuChoice(18);
   menuChoice(47);timerPulses(4);assert(sounding==1);menuChoice(51);assert(!sounding&&!soundOn);
   menuChoice(47);menuChoice(8);assert(scene==8&&!sounding);
+  for(int dance=17;dance<=20;dance++){
+   menuChoice(30+dance);
+   for(int k=0;k<3;k++){
+    double end=wavData[dance-17]/192000.;
+    t=k==0?.008:k==1?end*.5:end-.035;
+    double saved=t;int previous=performanceNo;
+    unsigned hdr=wavHeaders[dance-17],length=wavData[dance-17],skip=(ui)(t*48000)*4;
+    byte *src=dance==17?danceA:dance==18?danceB:dance==19?danceC:danceD;
+    src[hdr+skip]=0x7a;
+    menuChoice(51);assert(t==saved&&sounding==dance-16&&performanceNo==previous);
+    unsigned bytes=0;memcpy(&bytes,resumeAudio+hdr-4,4);
+    assert(bytes==length-skip&&resumeAudio[hdr]==0x7a);
+    menuChoice(51);assert(t==saved&&!sounding&&performanceNo==previous);
+   }
+  }
+  printf("PCM seek verified at start, midpoint and last beat of each dance.\n");
  }
  menuChoice(56);assert(standStill);timerPulses(3);menuChoice(56);assert(!standStill);
  menuChoice(55);assert(!danceFX);menuChoice(55);assert(danceFX);
- menuChoice(50);if(HAVE_TRACKS)menuChoice(51);timerPulses(40);
+ menuChoice(CMD_MEDLEY);if(HAVE_TRACKS)menuChoice(51);timerPulses(40);
  menuChoice(53);double markTime=t;timerPulses(14);
  assert(t==markTime&&frozen()&&!sounding);
  menuChoice(54);assert(ab(t-markTime-1./120)<1e-7);
- menuChoice(22);assert(frozen()&&ab(t-markTime-1./120)<1e-7);menuChoice(21);
+ menuChoice(22);assert(frozen()&&danceAll&&ab(t-markTime-1./120)<1e-7);menuChoice(21);
  menuChoice(53);timerPulses(3);assert(!frozen()&&t>markTime+.01);
  if(HAVE_TRACKS){assert(sounding==1);menuChoice(51);}
  menuChoice(52);assert(!frozen());
  printf("Still, pause, resize, single step and resume tested.\n");
- printf("Medley, manual selection and track interruption checked.\n");
+ printf("Four-dance medley, fourth-song repeat, manual selection and track interruption checked.\n");
  assert(timerDelay==8);
  menuChoice(29);assert(realFrames>0);menuChoice(17);autoPlay=0;stageQuiet(0);timerPulses(5);
  pen=(XY){pos[0],base[0]-S*0.5};event(fake,0x201,0,0);assert(held==0);

@@ -55,9 +55,11 @@ function fill(g,str,color,stroke,width=1){
  const q=new Path2D(str);if(color){g.fillStyle=color;g.fill(q)}
  if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke(q)}
 }
-function expr(g,m,singing){
+function expr(g,m,face,front){
+ const singing=face===2
  g.lineCap='round';g.lineJoin='round'
  for(let eye=0;eye<2;eye++){
+  if(face===7||face===3&&!eye)continue
   let [x,y]=m.eye[eye]
   const b=g.createLinearGradient(x,y-35,x,y+40)
   b.addColorStop(0,'#ffe9de');b.addColorStop(.56,'#fff6ef');b.addColorStop(1,'#ffdccc')
@@ -65,7 +67,14 @@ function expr(g,m,singing){
   const f=g.createRadialGradient(x,y+24,6,x,y+24,33);f.addColorStop(0,'#ff988a72');f.addColorStop(1,'#ff9d9700')
   g.save();g.translate(x,y);g.scale(eye?-1:1,.76);g.fillStyle=f;g.fillRect(-36,-16,72,72)
   for(const p of [-21,-13,-5])fill(g,'M'+p+' 26l-3 7',null,'#fda09a',2.2)
-  if(!singing){
+  if(face===6){
+   g.save();g.scale(eye?-1:1,1)
+   g.drawImage(front,x-35,y-26,70,55,-35,-12,70,30);g.restore()
+   fill(g,'M-32 -5 Q-5 -19 26 -6',null,m.color,4.1)
+  }else if(face===4||face===5){
+   fill(g,'M-31 2 Q-5 20 24 0 Q-4 13 -31 -3Z',m.color,m.color,3.6)
+   fill(g,'M-26 1l-8 -3M-21 5l-7 2',null,m.color,2.6)
+  }else if(!singing){
    fill(g,'M-31 9 Q-9 -14 23 6 Q-1 -22 -27 0 L-34 -3Z',m.color,m.color,3)
    fill(g,'M-27 3l-9 -2M-24 -2l-5 -5',null,m.color,3)
   }else fill(g,'M-24 -16 L15 5 L-24 15',null,m.color,9)
@@ -74,7 +83,11 @@ function expr(g,m,singing){
  const [x,y]=m.mouth
  g.save();g.translate(x,y)
  if(m.id=='dragon'||m.id=='sun')g.scale(.72,.73)
- if(singing){
+ if(face===5){
+  fill(g,'M-26 -8Q-3 -19 24 -8L23 11Q0 26 -23 9Z','#fff3ea')
+  fill(g,'M-12 0C-12 -15 12 -16 12 0C12 16 -12 16 -12 0Z','#a44449','#71323b',2)
+  fill(g,'M-8 6Q0 -1 8 6Q0 14 -8 6','#ffb09d')
+ }else if(singing){
   fill(g,'M-25 -4 C-28 -19 22 -19 25 -6 Q24 21 1 21 Q-21 21 -25 -4Z','#8a3134','#732f36',2)
   fill(g,'M-19 9 Q-1 -1 20 9 Q2 30 -19 9','#ff9c89')
   fill(g,'M-17 -11 Q0 -14 17 -11 L14 -7 L-13 -7Z','#fff8ed')
@@ -100,7 +113,12 @@ async function run(images,ids){
    if(path)g.clip(new Path2D(path))
    if(mask)g.clip(new Path2D(mask))
    g.drawImage(canv[view],0,0)
-   if(face>0)expr(g,m,face===2)
+   if(face>0)expr(g,m,face,canv[0])
+   if(path===m.head){
+    // The raised tips rotate about their roots. Leave a small underlap.
+    if(!i)g.clearRect(134,150,166,92)
+    if(i===2){g.clearRect(99,207,109,53);g.clearRect(364,207,117,52)}
+   }
    if(plate)plate(g)
    const a=g.getImageData(0,0,w,h).data
    let x0=w,x1=-1,y0=h,y1=-1
@@ -123,6 +141,17 @@ async function run(images,ids){
   await add('HEAD',m.head)
   await add('JOY',m.head,0,0,1)
   await add('SING',m.head,0,0,2)
+  await add('WINK',m.head,0,0,3)
+  await add('SOFT',m.head,0,0,4)
+  await add('HUM',m.head,0,0,5)
+  await add('BLINK',m.head,0,0,6)
+  await add('SMILE',m.head,0,0,7)
+  // Sockets for the whale forelock and the cat ears. Keep the asymmetric
+  // pins on their original side. Other actors use the uncut head.
+  await add('TIP0',!i?'M126 154H308V247L276 254L256 245H170L168 280H126Z':
+   i===2?'M101 200H230V267L180 288L110 315Z':i===1?'M388 376H410V414H388Z':'M415 354H460V406H415Z')
+  await add('TIP1',i===2?'M350 202H487L471 326L363 285Z':
+   !i?'M397 371H450V418H397Z':i===1?'M399 404H413V450H399Z':'M426 378H450V407H426Z')
   // Inner lock of hair backs the shoulder opening when the hand is raised.
   let width=[151,101,112,92][i]
   await add('INNER','M'+(m.bx-width)+' '+(chin-98)+'h'+(2*width)+'v'+(hem-chin+32)+'h-'+(width*2)+'Z',2)
@@ -145,13 +174,23 @@ async function run(images,ids){
     g.restore()
    }
   })
-  await add('TAIL',m.tail,0,0,-1,'',g=>{g.globalCompositeOperation='destination-out';fill(g,m.arms[1],'black','black',6);fill(g,m.dress,'black','black',2)
+  // Repaint the root of the cat's plume, which was behind the back curls
+  // on the turnaround. It stays attached when the hip reverses under the hair.
+  await add('TAIL',i===2?'M350 625H563V843H350Z':m.tail,0,0,-1,'',g=>{
+   if(i===2){
+    g.clearRect(0,0,w,h)
+    const plume=g.createLinearGradient(406,682,511,724)
+    plume.addColorStop(0,'#645ac4');plume.addColorStop(.57,'#987bee');plume.addColorStop(1,'#7b92fa')
+    fill(g,'M383 695Q414 650 473 659Q505 663 510 708Q492 728 428 743Z',plume,'#594283',1.5)
+    g.save();g.clip(new Path2D(m.tail));g.drawImage(canv[0],0,0);g.restore()
+   }
+   g.globalCompositeOperation='destination-out';fill(g,m.arms[1],'black','black',6);fill(g,m.dress,'black','black',2)
    // Restore the occluded area of the tail below the two swinging sash
    // ends from the rear model. The moving ribbon uncovers this material.
    if(i==2){
     g.save()
     g.globalCompositeOperation='destination-over'
-    g.clip(new Path2D('M381 688Q450 684 508 706L500 760Q483 812 439 821L398 769Z'))
+    g.clip(new Path2D('M381 681Q450 670 508 698L500 760Q483 812 439 821L398 769Z'))
     g.drawImage(canv[2],1205,671,141,149,379,685,134,146)
     g.restore()
    }

@@ -1,4 +1,8 @@
 #include <stdio.h>
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
 #include <stdlib.h>
 #include <string.h>
 #include "../project/render.h"
@@ -11,6 +15,9 @@ static void snapshot(int w,int h,int dark){
  fwrite(mat,4,w*h,stdout);
 }
 int main(int argc,char **argv){
+#ifdef _WIN32
+ _setmode(_fileno(stdout),_O_BINARY);
+#endif
  int fps=120;
  for(int j=0;j<fps*2;j++){
   double a=(double)j/fps;
@@ -22,7 +29,7 @@ int main(int argc,char **argv){
     int size=350;
     beginDancer(i,i*400+200,365+k*392,size);
     scene=18;t=sec;
-    sampleDance(1,sec);
+    score(1,sec);
     if(k==0)naturalFeet(i);else feetAt(i,sec,beat);
     modelPose(i,sec,beat,0,!k);
    }

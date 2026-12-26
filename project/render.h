@@ -21,6 +21,9 @@ static int rnd(double q){return (int)(q<0?q-0.5:q+0.5);}
 static int minInt(int x,int y){return x<y?x:y;}
 static int maxInt(int x,int y){return x>y?x:y;}
 static void clearScene(void){total=0;left=top=100000;right=bottom=-100000;}
+// A dancer's reveal edge is captured on each projected layer, including hit bounds.
+static double cutX=-100000;
+static void curtain(double x){cutX=x;}
 static void draw(int id,double x,double y,double height,int flip,double angle,double alpha,int who){
  if(alpha<0.01||height<0.6||total>=256||id<0||id>=(int)(sizeof atlas/sizeof atlas[0]))return;
  Item *e=&list[total++];
@@ -30,7 +33,7 @@ static void draw(int id,double x,double y,double height,int flip,double angle,do
  e->cs=angle==0?1:sine(angle+1.5707963267948966);e->sn=angle==0?0:sine(angle);
  double ac=e->cs<0?-e->cs:e->cs,as=e->sn<0?-e->sn:e->sn;
  double rx=(ac*e->w+as*e->h)*0.5,ry=(as*e->w+ac*e->h)*0.5;
- e->l=rnd(e->cx-rx)-1;e->r=rnd(e->cx+rx)+1;e->t=rnd(e->cy-ry)-1;e->b=rnd(e->cy+ry)+1;
+ e->l=maxInt(rnd(cutX),rnd(e->cx-rx)-1);e->r=rnd(e->cx+rx)+1;e->t=rnd(e->cy-ry)-1;e->b=rnd(e->cy+ry)+1;
  left=minInt(left,e->l);top=minInt(top,e->t);right=maxInt(right,e->r);bottom=maxInt(bottom,e->b);
 }
 #include "engine.h"
